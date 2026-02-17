@@ -1,0 +1,18 @@
+<h3>
+      Total: {{ taskService.totalCount() }} |
+      Completed: {{ taskService.completedCount() }}
+    </h3>
+
+    <ul>
+      @for (task of taskService.tasks(); track task.id) {
+        <app-task-item
+          [task]="task"
+          (toggle)="taskService.toggleTask($event)"
+          (remove)="taskService.deleteTask($event)"
+        />
+      }
+    </ul>
+
+    @if (taskService.totalCount() === 0) {
+      <p>No tasks yet.</p>
+    }
