@@ -1,18 +1,21 @@
-<h3>
-      Total: {{ taskService.totalCount() }} |
-      Completed: {{ taskService.completedCount() }}
-    </h3>
+<div class="d-flex justify-content-between mb-3">
+  <h5>Total: {{ taskService.totalCount() }}</h5>
+  <h5>Completed: {{ taskService.completedCount() }}</h5>
+</div>
 
-    <ul>
-      @for (task of taskService.tasks(); track task.id) {
-        <app-task-item
-          [task]="task"
-          (toggle)="taskService.toggleTask($event)"
-          (remove)="taskService.deleteTask($event)"
-        />
-      }
-    </ul>
+<div class="row row-cols-1 row-cols-md-3 g-4">
+  @for (task of taskService.tasks(); track task.id) {
+    <div class="col d-flex">
+      <app-task-item
+        class="w-100"
+        [task]="task"
+        (toggle)="taskService.toggleTask($event)"
+        (remove)="taskService.deleteTask($event)"
+      />
+    </div>
+  }
+</div>
 
-    @if (taskService.totalCount() === 0) {
-      <p>No tasks yet.</p>
-    }
+@if (taskService.totalCount() === 0) {
+  <div class="alert alert-info mt-4 text-center">No tasks yet. Add one above.</div>
+}
